@@ -340,8 +340,8 @@ img { max-width: 100%; }
     </div>
 
     <div class="event-grid">
-      <div class="card"><span class="kicker">Food</span><h3>Pot-luck lunch</h3><p>Bring one dish per person/group, or more if you like. Add yours to the shared list so we get a good mix of mains, sides, desserts and drinks.</p><a class="btn small" href="#food" style="justify-self:start;margin-top:6px">Add my dish</a></div>
-      <div class="card"><span class="kicker">Drinks</span><h3>BYO the boozy stuff</h3><p>Bring your own alcoholic drinks. Soft drinks and water will be on hand. Bringing something to share? Add it to the food list under Drinks.</p></div>
+      <div class="card"><span class="kicker">Food</span><h3>Pot-luck lunch</h3><p>Bring one dish per person/group, or more if you like. Add yours to the shared list so we get a good mix of mains, sides and desserts.</p><a class="btn small" href="#food" style="justify-self:start;margin-top:6px">Add my dish</a></div>
+      <div class="card"><span class="kicker">Drinks</span><h3>BYO the boozy stuff</h3><p>Bring your own alcoholic drinks. Soft drinks and water will be on hand.</p></div>
       <div class="card"><span class="kicker">Games</span><h3>oLAMpic Games</h3><p>Christmas-themed challenges, head to head, with a prize for the champion. Music on all afternoon.</p><a class="btn small gold" id="evGamesLink" href="#games" hidden style="justify-self:start;margin-top:6px">See the games</a></div>
     </div>
 
@@ -359,9 +359,6 @@ img { max-width: 100%; }
       <div class="card"><span class="kicker">Where</span>
         <div id="evWhere" class="detail" style="margin-top:6px"></div>
       </div>
-      <div class="card"><span class="kicker">Dress code</span>
-        <div id="evDress" class="detail" style="margin-top:6px"></div>
-      </div>
       <div class="card"><span class="kicker">Good to know</span>
         <div id="evNotes" class="detail" style="margin-top:6px"></div>
       </div>
@@ -371,7 +368,6 @@ img { max-width: 100%; }
       <summary>Host: edit event details</summary>
       <form id="evForm" class="inner card" novalidate>
         <div class="field"><label for="evWhereIn">Parking and arrival notes</label><textarea id="evWhereIn" placeholder="Where to park, which door to use"></textarea></div>
-        <div class="field"><label for="evDressIn">Dress code</label><textarea id="evDressIn" placeholder="e.g. Christmas colours, activewear for the games"></textarea></div>
         <div class="field"><label for="evNotesIn">Good to know</label><textarea id="evNotesIn" placeholder="Anything guests should know before they come"></textarea></div>
         <div class="btnrow"><button class="btn" type="submit" id="evSave">Save details</button></div>
         <p class="msg" id="evMsg" role="status"></p>
@@ -463,7 +459,7 @@ img { max-width: 100%; }
   <div class="wrap">
     <div class="sec-head">
       <h2>Shared food list</h2>
-      <p>Pick your name, add your dish and it lands on the list for everyone to see. We'll sort it into a category for you. Bring at least one dish per person/group, and more if you like. Drinks are welcome too, so add what you're bringing to drink here as well. Add each dish or drink separately.</p>
+      <p>Pick your name, add your dish and it lands on the list for everyone to see. We'll sort it into a category for you. Bring at least one dish per person/group, and more if you like. Add each dish separately.</p>
     </div>
     <div class="notice" id="dbnote" hidden></div>
     <div class="summary" id="summary"></div>
@@ -481,7 +477,7 @@ img { max-width: 100%; }
         </div>
         <div class="field">
           <label for="dish">What are you bringing?</label>
-          <input type="text" id="dish" maxlength="80" autocomplete="off" placeholder="e.g. Pavlova with berries, or a bottle of bubbly">
+          <input type="text" id="dish" maxlength="80" autocomplete="off" placeholder="e.g. Pavlova with berries">
         </div>
         <div class="field">
           <label for="cat">Category</label>
@@ -584,7 +580,7 @@ img { max-width: 100%; }
 <script>
 /* Back end connection. Paste your Apps Script web app URL below (see SETUP-GUIDE.md). */
 (function () {
-  var API_URL = 'https://alvicii96.github.io/Christmas-olampics';
+  var API_URL = 'https://script.google.com/macros/s/AKfycbw36EgSbjmV3btFE3aA5Yuba0nXqAOs8ulU2diqz_6QRXVhuZQvO3-Kgt3jXzAMnn3R/exec';
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -890,11 +886,10 @@ img { max-width: 100%; }
   /* ---------- food list ---------- */
   var CATS = [
     { id: 'mains', label: 'Mains' }, { id: 'sides', label: 'Sides' }, { id: 'salads', label: 'Salads' },
-    { id: 'starters', label: 'Starters & snacks' }, { id: 'desserts', label: 'Desserts' }, { id: 'drinks', label: 'Drinks' }
+    { id: 'starters', label: 'Starters & snacks' }, { id: 'desserts', label: 'Desserts' }
   ];
   var CATLABEL = {}; CATS.forEach(function (c) { CATLABEL[c.id] = c.label; });
   var KW = [
-    ['drinks', ['wine', 'beer', 'cider', 'champagne', 'prosecco', 'sparkling', 'bubbly', 'cocktail', 'mocktail', 'punch', 'sangria', 'spritz', 'juice', 'lemonade', 'cordial', 'soft drink', 'cola', 'coke', 'kombucha', 'eggnog', 'mulled', 'vodka', 'whisky', 'whiskey', 'bourbon', 'tequila', 'seltzer', 'liqueur', 'baileys', 'tonic', 'iced tea', 'drink']],
     ['salads', ['salad', 'slaw', 'tabbouleh', 'caprese', 'greens']],
     ['desserts', ['pav', 'trifle', 'cake', 'pudding', 'brownie', 'tart', 'ice cream', 'icecream', 'cookie', 'biscuit', 'fudge', 'slice', 'mince', 'tiramisu', 'panna', 'mousse', 'truffle', 'lamington', 'shortbread', 'gingerbread', 'chocolate', 'apple pie', 'pumpkin pie', 'pecan pie', 'crumble', 'cobbler', 'fruit mince', 'rocky road', 'macaron', 'donut', 'doughnut', 'sorbet', 'gelato', 'custard', 'dessert', 'sweet']],
     ['starters', ['dip', 'chips', 'cheese', 'platter', 'cracker', 'nuts', 'olives', 'sausage roll', 'dumpling', 'spring roll', 'bruschetta', 'antipasto', 'charcuterie', 'bites', 'canape', 'canapé', 'slider', 'popcorn', 'pretzel', 'nachos', 'prawn cocktail', 'oysters', 'hummus', 'pastry', 'puff', 'samosa', 'skewer']],
@@ -962,7 +957,7 @@ img { max-width: 100%; }
     var total = 0;
     Object.keys(dishes).forEach(function (id) { var c = dishes[id].category; counts[counts[c] != null ? c : 'sides']++; total++; });
     var gIds = Object.keys(guests), signed = gIds.filter(function (id) { return dishCount(id) > 0; }).length;
-    var html = '<div class="sum"><span class="n">' + total + '</span><span class="l">dishes and drinks so far' + (gIds.length ? ', ' + signed + ' of ' + gIds.length + ' guests signed up' : '') + '</span></div>';
+    var html = '<div class="sum"><span class="n">' + total + '</span><span class="l">dishes so far' + (gIds.length ? ', ' + signed + ' of ' + gIds.length + ' guests signed up' : '') + '</span></div>';
     CATS.forEach(function (c) {
       html += '<div class="sum' + (counts[c.id] === 0 && state === 'ready' ? ' gap' : '') + '"><span class="n">' + counts[c.id] + '</span><span class="l">' + c.label + (counts[c.id] === 0 && state === 'ready' ? ': none yet' : '') + '</span></div>';
     });
@@ -1115,13 +1110,12 @@ img { max-width: 100%; }
   function renderEvent() {
     $('#evWhere').innerHTML = '<b>4 Clifford St</b><br>Panania NSW 2213' + (cfg.where ? '<br><br>' + esc(cfg.where) : '') +
       '<br><br><a href="https://www.google.com/maps/search/?api=1&amp;query=4+Clifford+St+Panania+NSW+2213" target="_blank" rel="noopener" style="color:var(--red-text);font-weight:600">Open in Google Maps</a>';
-    $('#evDress').innerHTML = cfg.dress ? esc(cfg.dress) : '<span class="muted">Dress code to be announced.</span>';
     $('#evNotes').innerHTML = cfg.notes ? esc(cfg.notes) : '<span class="muted">Nothing extra yet. Bring a dish, bring a drink, bring your competitive side.</span>';
   }
   $('#evForm').addEventListener('submit', function (e) {
     e.preventDefault(); if (!dbh) return;
     var m = $('#evMsg'), b = $('#evSave'); b.disabled = true; m.textContent = 'Saving…'; m.className = 'msg';
-    dbh.doc('config/event').set({ where: $('#evWhereIn').value.trim(), dress: $('#evDressIn').value.trim(), notes: $('#evNotesIn').value.trim() })
+    dbh.doc('config/event').set({ where: $('#evWhereIn').value.trim(), notes: $('#evNotesIn').value.trim() })
       .then(function () { m.textContent = 'Saved.'; m.className = 'msg ok'; })
       .catch(function () { m.textContent = 'Couldn\'t save. Try again.'; m.className = 'msg err'; })
       .then(function () { b.disabled = false; });
@@ -1333,7 +1327,7 @@ img { max-width: 100%; }
     }, function () {});
     db.doc('config/event').onSnapshot(function (s) {
       cfg = s.exists ? (s.data() || {}) : {}; renderEvent();
-      if (!evFilled && isAdmin) { $('#evWhereIn').value = cfg.where || ''; $('#evNotesIn').value = cfg.notes || ''; $('#evDressIn').value = cfg.dress || ''; evFilled = true; }
+      if (!evFilled && isAdmin) { $('#evWhereIn').value = cfg.where || ''; $('#evNotesIn').value = cfg.notes || ''; evFilled = true; }
     }, function () {});
   })();
 })();
