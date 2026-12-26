@@ -746,13 +746,10 @@ img { max-width: 100%; }
   /* ---------- games ---------- */
   var DEMOS = {};
   DEMOS.hook = '<line class="gr" x1="10" y1="134" x2="232" y2="134"/>' +
-    '<path d="M14 106h46l-7 28H21z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>' +
-    '<use href="#cane" x="24" y="88"/><use href="#cane" x="36" y="90"/>' +
-    '<line class="s" x1="154" y1="40" x2="232" y2="40"/><line class="s" x1="158" y1="40" x2="158" y2="134"/><line class="s" x1="228" y1="40" x2="228" y2="134"/>' +
-    '<use href="#cane" x="168" y="30"/><use href="#cane" x="186" y="30"/>' +
-    '<circle cx="70" cy="92" r="15" fill="var(--tint-gold)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="74" cy="88" r="2" fill="var(--ink)"/>' +
-    '<line x1="84" y1="96" x2="128" y2="96" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><line x1="84" y1="96" x2="128" y2="96" stroke="#fff" stroke-width="5" stroke-dasharray="3 5"/>' +
-    '<use class="a1" href="#cane"/>';
+    '<path d="M24 102h46l-7 32H31z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>' +
+    '<use href="#cane" x="32" y="84"/><use href="#cane" x="44" y="86"/><use href="#cane" x="54" y="84"/>' +
+    '<path d="M170 102h46l-7 32h-32z" fill="var(--green)" stroke="var(--ink)" stroke-width="2"/>' +
+    '<use class="a2" href="#cane"/><use class="a2" style="animation-delay:-1.8s" href="#cane"/>';
   (function () {
     var cells = '', i, j, x, y, cls;
     for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) {
@@ -802,20 +799,14 @@ img { max-width: 100%; }
     '<circle cx="101.6" cy="93.4" r="7" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/><rect x="99.1" y="83.4" width="5" height="4" fill="var(--red)" stroke="var(--ink)" stroke-width="1"/>' +
     '<circle cx="101.6" cy="56.6" r="7" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><rect x="99.1" y="46.6" width="5" height="4" fill="var(--gold)" stroke="var(--ink)" stroke-width="1"/>' +
     '<text class="m1" x="120" y="146" text-anchor="middle">Music on</text><text class="m2" x="120" y="146" text-anchor="middle">Music stops!</text>';
-  DEMOS.reindeer = '<line class="gr" x1="10" y1="140" x2="232" y2="140"/>' +
-    '<circle cx="50" cy="94" r="16" fill="var(--tint-gold)" stroke="var(--ink)" stroke-width="2.5"/><rect x="33" y="86" width="34" height="9" rx="3" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="50" cy="100" r="4.5" fill="var(--red)"/>' +
-    '<line class="s" x1="72" y1="112" x2="104" y2="128"/><path d="M100 124l14 4l-4 10l-14-4z" fill="var(--muted)" stroke="var(--ink)" stroke-width="2"/>' +
-    '<circle cx="120" cy="132" r="7" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="133" cy="130" r="7" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="145" cy="132" r="7" fill="#fff" stroke="var(--ink)" stroke-width="2"/>' +
-    '<path d="M196 104h32l-5 34h-22z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>' +
-    '<circle class="a7" cx="0" cy="0" r="5" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle class="a7 b" cx="0" cy="0" r="5" fill="#fff" stroke="var(--ink)" stroke-width="2"/>';
   function demo(id, label) {
     return '<svg class="demo" viewBox="0 0 240 150" role="img" aria-label="' + esc(label) + '" xmlns="http://www.w3.org/2000/svg">' + DEMOS[id] + '</svg>';
   }
 
   var GAMES = [
-    { id: 'hook', name: 'Candy Cane Hook', tagline: 'Hook it, carry it, hang it. No hands.', who: 'Head to head', label: 'A guest uses a candy cane held in their mouth to hook other canes from a bowl and hang them on a pole.',
-      steps: ['Hands behind your back, with a candy cane in your mouth. Use it to hook another candy cane from the bowl.', 'Carry it across to the pole.', 'Hang it on the pole. A dropped cane goes back in the bowl.', 'Keep going until the minute is up. The game lasts 1 minute.'],
-      win: 'Whoever hangs the most canes within 1 minute.', points: ['Gold: 20 points', 'Silver: 10 points', 'Bronze: 5 points', 'Everyone else: 1 point'] },
+    { id: 'hook', name: 'Candy Cane Transfer', tagline: 'Cup to cup. As many canes as you can in a minute.', who: 'Head to head', label: 'Players move candy canes from a full cup into an empty cup before the minute is up.',
+      steps: ['Each player gets two cups. One is full of candy canes and the other is empty.', 'On "go", move the candy canes from the full cup into the empty cup.', 'Keep going until the minute is up. The game lasts 1 minute.', 'When time is called, stop and count the canes in your second cup.'],
+      win: 'Whoever moves the most candy canes into the empty cup within 1 minute.', points: ['Gold: 20 points', 'Silver: 10 points', 'Bronze: 5 points', 'Everyone else: 1 point'] },
     { id: 'flip', name: 'Flip Cup Tic Tac Toe', tagline: 'Flick a cup upright for your team.', who: 'Two teams, relay', label: 'Two teams take turns, one player at a time, flipping cups in a 3 by 3 grid to claim three in a row.',
       steps: ['Split into two teams, red and green, and line up on opposite sides of the table. Set the 9 cups upside down in a 3 by 3 grid.', 'One player from each team steps up. They take turns flicking the rim of any cup so it flips upright.', 'A cup that lands upright claims that square: place your team\'s bauble on it. A miss claims nothing.', 'After your turn, tag the next player in your line, relay style, and the next pair steps up.'],
       win: 'First team to claim three squares in a row, across, down or diagonal.', points: ['Winning team: 20 points each', 'Runners-Up: 5 points each'] },
@@ -828,13 +819,12 @@ img { max-width: 100%; }
     { id: 'blow', name: 'Snowball Blowball', tagline: 'Party blower in your mouth. Knock every snowball off.', who: 'Head to head', label: 'Two players use a party blower to knock cotton balls off a row of cups.',
       steps: ['Set up two matching rows of 6 cups, upside down, one row per player. Balance a cotton ball on top of each cup.', 'Two players stand at the end of their rows with a party blower in their mouth and hands behind their back.', 'On "go", blow into the party blower so it unrolls and flicks the cotton balls off the cups.', 'Keep going until every cotton ball in your row is on the floor.'],
       win: 'First player to knock the cotton balls off all of their cups.', points: ['Winner: 20 points', 'Loser: 5 points'] },
-    { id: 'reindeer', name: 'Reindeer Snow Shovel', tagline: 'Blindfold on. Shovel the snow.', who: 'Head to head', label: 'Blindfolded, a guest shovels cotton-ball snow into a bucket across the room.',
-      steps: ['Put the pile of snow in the middle of the table, with a bucket for each player.', 'Put the blindfold on and take the shovel in one hand, the other behind your back.', 'Scoop the snow into your bucket.', 'Keep scooping until the minute is up. The game lasts 1 minute.'],
-      win: 'The person with the most snow.', points: ['Gold: 20 points', 'Silver: 10 points', 'Everyone else: 5 points'] },
     { id: 'music', name: 'Musical Baubles', tagline: 'Musical chairs, with baubles.', who: 'Everyone, elimination', label: 'Players circle a ring of baubles while the music plays, then grab one when it stops.',
       steps: ['Lay the baubles in a circle in the middle, one fewer than the number of players.', 'Start the music. Everyone walks or dances around the baubles.', 'When the music stops, grab a bauble.', 'The player left without one is out. Take away a bauble and go again.'],
       win: 'Last player holding a bauble.', points: ['Gold: 20 points', 'Silver: 10 points', 'Everyone else: 5 points'] }
   ];
+  var GAME_ORDER = ['flip', 'hook', 'plate', 'blow', 'hsk', 'music'];
+  GAMES.sort(function (x, y) { return GAME_ORDER.indexOf(x.id) - GAME_ORDER.indexOf(y.id); });
   $('#gGrid').innerHTML = GAMES.map(function (g, i) {
     return '<button type="button" class="gcard" data-i="' + i + '"><div class="thumb" aria-hidden="true">' + demo(g.id, g.name) + '</div>' +
       '<div class="body"><span class="meta">' + esc(g.who) + '</span><h3>' + esc(g.name) + '</h3><p>' + esc(g.tagline) + '</p></div></button>';
